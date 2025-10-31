@@ -4,7 +4,7 @@ import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { HiChevronDown } from "react-icons/hi";
-import collegelogo from "../../assets/images/collegelogowhiteV.svg";
+// import collegelogo from "../../assets/images/collegelogowhiteV.svg";
 import ill1 from "../../assets/images/su_ill_1.svg";
 import Loader from "../../components/common/Loader";
 import api from "../../api"; // ✅ central Axios instance
@@ -88,10 +88,10 @@ const Login = () => {
       {/* Left Section */}
       <div className="w-full md:w-1/2 flex flex-col justify-center items-center bg-[#235782] text-white p-6">
         <div className="mb-6 flex gap-4 items-center">
-          <img src={collegelogo} alt="GBPIET Logo" className="w-20 lg:w-28" />
+          {/* <img src={collegelogo} alt="GBPIET Logo" className="w-20 lg:w-28" /> */}
           <div>
-            <h2 className="text-xl lg:text-2xl font-sB">GBPIET</h2>
-            <p className="text-sm lg:text-lg">Pauri-Garhwal, Uttarakhand</p>
+            <h2 className="text-xl lg:text-2xl font-sB">PrepPath</h2> 
+            <p className="text-sm lg:text-lg">Your Gateway To Brighter Future</p>
           </div>
         </div>
         <img

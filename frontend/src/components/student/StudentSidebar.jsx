@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { toast } from "react-toastify";
+import Roadmaps from './Roadmaps';
+
 import {
   HiOutlineTemplate,
   HiOutlineBriefcase,
@@ -9,7 +11,8 @@ import {
   HiOutlineAcademicCap,
   HiOutlineLogout,
   HiOutlineUser,
-  HiMenu
+  HiMenu,
+  HiOutlineMap // ✅ Added for Role Based Roadmaps
 } from "react-icons/hi";
 
 export default function StudentSidebar() {
@@ -26,14 +29,15 @@ export default function StudentSidebar() {
 
   const storedUser = JSON.parse(localStorage.getItem("user"));
   const userId = storedUser?._id;
+const navItems = [
+  { label: "Dashboard", icon: <HiOutlineTemplate size={22} />, to: "/dashboard" },
+  { label: "Jobs", icon: <HiOutlineBriefcase size={22} />, to: "/jobs" },
+  { label: "Internships", icon: <HiOutlineClipboardList size={22} />, to: "/internships" },
+  { label: "Trainings", icon: <HiOutlineIdentification size={22} />, to: "/trainings" },
+  { label: "Roadmaps", icon: <HiOutlineMap size={22} />, to: "/roadmaps" }, // ✅ new clean label
+  { label: "Profile", icon: <HiOutlineUser size={22} />, to: `/profile/${userId}` },
+];
 
-  const navItems = [
-    { label: "Dashboard", icon: <HiOutlineTemplate size={22} />, to: "/dashboard" },
-    { label: "Jobs", icon: <HiOutlineBriefcase size={22} />, to: "/jobs" },
-    { label: "Internships", icon: <HiOutlineClipboardList size={22} />, to: "/internships" },
-    { label: "Trainings", icon: <HiOutlineIdentification size={22} />, to: "/trainings" },
-    { label: "Profile", icon: <HiOutlineUser size={22} />, to: `/profile/${userId}` },
-  ];
 
   return (
     <>
@@ -48,14 +52,12 @@ export default function StudentSidebar() {
       {/* Mobile Sidebar */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-gradient-to-b from-[#3C89C9] to-[#235782] text-white p-6 space-y-6 min-h-screen z-50 shadow-md rounded-b-xl">
-          {/* Logo */}
           <div className="flex flex-col items-center mb-6">
             <div className="bg-[#498BC6] w-20 h-20 rounded-full p-4 flex justify-center items-center">
               <HiOutlineAcademicCap size={42} />
             </div>
           </div>
 
-          {/* Nav Links */}
           <nav className="flex flex-col gap-3 text-center font-sM">
             {navItems.map(({ label, icon, to }) => {
               const isActive = location.pathname === to;
@@ -68,7 +70,7 @@ export default function StudentSidebar() {
                       ? 'bg-white text-[#235782] font-bold'
                       : 'text-gray-200 hover:bg-[#498BC6] hover:text-white'
                   }`}
-                  onClick={() => setMobileMenuOpen(false)} // close on click
+                  onClick={() => setMobileMenuOpen(false)}
                 >
                   {icon}
                   {label}
@@ -77,7 +79,6 @@ export default function StudentSidebar() {
             })}
           </nav>
 
-          {/* Logout Button */}
           <button
             onClick={() => {
               handleLogout();

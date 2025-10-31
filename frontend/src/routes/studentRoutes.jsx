@@ -7,7 +7,8 @@ import InternshipsPage from "../pages/student/InternshipsPage";
 import TrainingsPage from "../pages/student/TrainingsPage";
 import StudentProfile from "../pages/student/StudentProfile";
 import ResetPassword from "../components/student/ResetPassword";
-import ProtectedRoute from "../pages/auth/ProtectedRoute";  // <== Import
+import ProtectedRoute from "../pages/auth/ProtectedRoute";
+import Roadmaps from "../components/student/Roadmaps"; // ✅ NEW IMPORT
 
 const studentRoutes = [
   {
@@ -20,15 +21,11 @@ const studentRoutes = [
   },
   {
     path: "/jobs",
-    element: (
-        <JobsPage />
-    )
+    element: <JobsPage />
   },
   {
     path: "/description",
-    element: (  
-      <JobDescription />
-    )
+    element: <JobDescription />
   },
   {
     path: "/internships",
@@ -43,6 +40,14 @@ const studentRoutes = [
     element: (
       <ProtectedRoute>
         <TrainingsPage />
+      </ProtectedRoute>
+    )
+  },
+  {
+    path: "/roadmaps", // ✅ NEW ROUTE
+    element: (
+      <ProtectedRoute>
+        <Roadmaps />
       </ProtectedRoute>
     )
   },
